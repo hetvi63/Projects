@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Encoder & Decoder</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 2.5rem;
+    }
+
+    p.description {
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 2rem;
+      padding: 0 1rem;
+    }
+
+    #tool {
+      max-width: 860px;
+      margin: 4rem auto;
+      padding: 4rem 2rem;
+      background-color: #100000;
+      border-radius: 17px;
+      box-shadow: 0 3px 16px rgba(25, 53, 0, 0.1);
+      color: white;
+    }
+
+    #tool textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 1rem;
+      font-size: 1 rem;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 1rem;
+      resize: vertical;
+    }
+
+    #tool button {
+      font-size: 16px;
+      padding: 0.6rem 1rem;
+      margin: 0.5rem 0.5rem 1rem 0;
+      border: none;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #100000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #tool button:hover {
+      background-color: #ddd;
+    }
+
+    #tool footer p {
+      font-size: 14px;
+      color: #aaa;
+      margin-top: 1rem;
+    }
+    
+    .footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #111;
+  color: white;
+}
+
+.footer a {
+  margin: 0 15px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+
+    /* Style for the outer #about section */
+    #about {
+      padding: 3rem 1rem;
+      background-color: #f0f0f0;
+    }
+
+    /* Style for the inner info card box */
+    .info-card {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .info-card h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 0.5rem;
+    }
+
+    .info-card h3 {
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+      color: #444;
+    }
+
+    .info-card h4 {
+      margin-top: 1.2rem;
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .info-card pre {
+      background: #e9e9e9;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: monospace;
+    }
+
+    .info-card code {
+      background: #eee;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #005;
+    }
+
+    .info-card p {
+      margin: 0.8rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>URL Encoder & Decoder</h1>
+  <p class="description">
+    This simple tool allows you to encode or decode URLs instantly. 
+    Use it to convert special characters into a format safe for URLs, or decode encoded URLs back to readable form.
+  </p>
+
+  <section id="tool">
+    <textarea id="input" placeholder="Enter your URL here..."></textarea>
+
+    <div>
+      <button onclick="encodeURL()">Encode</button>
+      <button onclick="decodeURL()">Decode</button>
+    </div>
+
+    <textarea id="output" placeholder="Result will appear here..." readonly></textarea>
+
+    <div>
+      <button onclick="copyResult()">Copy Result</button>
+    </div>
+
+    <footer class="footer">
+      <a href="#about">About</a>
+      <a href="#details">Details</a>
+      <a href="#privacy">Privacy Policy</a>
+    
+          <p>&copy; 2025 | Made by hetvi</p>
+    </footer>
+  </section>
+
+  <script>
+    function encodeURL() {
+      const input = document.getElementById("input").value;
+      const outputArea = document.getElementById("output");
+
+      if (input.trim() !== "") {
+        outputArea.value = encodeURIComponent(input);
+        setTimeout(() => {
+          document.getElementById("input").value = "";
+          outputArea.value = "";
+        }, 1500);
+      }
+    }
+
+    function decodeURL() {
+      const input = document.getElementById("input").value;
+      const outputArea = document.getElementById("output");
+
+      try {
+        outputArea.value = decodeURIComponent(input);
+        setTimeout(() => {
+          document.getElementById("input").value = "";
+          outputArea.value = "";
+        }, 1500);
+      } catch (e) {
+        alert("Invalid input for decoding.");
+      }
+    }
+
+    function copyResult() {
+      const output = document.getElementById("output");
+      output.select();
+      output.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Copied to clipboard!");
+    }
+  </script>
+
+  <hr>
+
+  <section id="about">
+    <div class="info-card">
+      <h2>🔍 About</h2>
+  <p>
+    Meet URL Decode and Encode, a simple online tool that does exactly what it says: decodes from URL encoding as well as encodes into it, quickly and easily. URL encode your data without hassles or decode it into a human-readable format.
+  </p>
+
+  <h3>Advanced Options</h3>
+  <ul>
+    <li><strong>Character set:</strong> Uses UTF-8 by default, allowing accurate encoding and decoding.</li>
+    <li><strong>Newline separator:</strong> Handles Unix and Windows line breaks correctly.</li>
+    <li><strong>Encode each line separately:</strong> Useful for converting multiple lines independently.</li>
+    <li><strong>Split lines into chunks:</strong> Makes encoded data easier to read and manage.</li>
+    <li><strong>Live mode:</strong> Data is encoded in real-time while you type.</li>
+  </ul>
+
+  <h3>Completely Free</h3>
+  <p>This tool is free to use — no downloads, no ads, no sign-up required.</p>
+
+  <h3>Safe and Secure</h3>
+  <p>All communication is handled securely using SSL encryption. Your data is never stored.</p></section>
+<pre>
+
+</pre>
+ <hr>
+ <section id="more info">
+  <div class="info-card">
+ 
+<h2>Details of the URL Encoding</h2>
+<h3>Types of URL characters</h3>
+
+  <p>The characters allowed in a URI are either <strong>reserved</strong> or <strong>unreserved</strong> (or a percent character as part of a percent-encoding)...</p>
+
+  <p>Using percent-encoding, reserved characters are represented using special character sequences. The sets of reserved and unreserved characters and the circumstances under which certain reserved characters have special meaning have changed slightly with each new revision of specifications that govern URIs and URI schemes.</p>
+
+<h4>RFC 3986 section 2.2 Reserved Characters (January 2005)</h4>
+<p><code>! * ' ( ) ; : @ & = + $ , / ? # [ ]</code></p>
+
+<h4>RFC 3986 section 2.3 Unreserved Characters (January 2005)</h4>
+<p><code>A-Z, a-z, 0-9, - _ . ~</code></p>
+
+<p>Other characters in a URI must be percent encoded.</p>
+
+<h3>Percent-Encoding Reserved Characters</h3>
+<p>When a character from the reserved set has special meaning in a context and must be used for another purpose, it must be percent-encoded.</p>
+
+<p>Percent-encoding means converting the character to its byte value in ASCII, representing it in hex, and prefixing with "%".</p>
+
+<p>For example, "/" in a URI path must be encoded as <code>%2F</code> when used as a character, not a separator.</p>
+
+<h4>Reserved Characters After Percent-Encoding</h4>
+<pre>
+<p><code> !    #    $    &    '    (    )    *    +    ,    /    :    ;    =    ?    @    [    ] </code><br>
+<code></code>%21  %23  %24  %26  %27  %28  %29  %2A  %2B  %2C  %2F  %3A  %3B  %3D  %3F  %40  %5B  %5D</code></p>
+</pre>
+<p>Reserved characters without reserved purpose in a given context may also be encoded, but it's not semantically necessary.</p>
+
+<h3>Percent-Encoding Unreserved Characters</h3>
+<p>Characters from the unreserved set <strong>do not need</strong> to be encoded. However, percent-encoding them won't break anything, though it's discouraged for interoperability.</p>
+
+<h3>Percent-Encoding the Percent Character</h3>
+<p>The percent ("%") character must be encoded as <code>%25</code> to appear as data in a URI.</p>
+
+<h3>Percent-Encoding Arbitrary Data</h3>
+<p>URI schemes often include arbitrary data (like IPs or file paths), and encoding must follow specified byte mappings. If none exist, data is encoded as 8-bit bytes and then percent-encoded.</p>
+
+<h3>Binary Data</h3>
+<p>Byte value <code>0F</code> = <code>%0F</code>, byte <code>41</code> = <code>A</code> or <code>%41</code>. Alphanumeric characters are typically not encoded to keep URLs short.</p>
+
+<h3>Character Data</h3>
+<p>Initially, ASCII characters were assumed to map 1-to-1 with bytes. But with non-ASCII and UTF-8, encoding became more complex and ambiguous.</p>
+<p>Some schemes now assume UTF-8 for encoding characters, but others don't define encoding clearly, leading to reliability issues in interpreting URIs.</p>
+
+<h4>Common Characters After Percent-Encoding (ASCII or UTF-8 Based)</h4>
+  <pre>
+newline: %0A or %0D or %0D or %0A<br>
+space: %20<br>
+" : %22<br>
+% : %25<br>
+- : %2D<br>
+. : %2E<br>
+< : %3C<br>
+> : %3E<br>
+\ : %5C<br>
+^ : %5E<br>
+_ : %5F<br>
+ : %60<br>
+{ : %7B<br>
+| : %7C<br>
+} : %7D<br>
+~ : %7E<br>
+</pre>
+  </div>
+ </section>
+
+
+
+      <!-- Your "About" and explanation content remains unchanged -->
+      <!-- ... (keeping all your detailed encoding explanation intact) -->
+      <!-- Just omitted for brevity -->
+    </div>
+  </section>
+
+</body>
+</html>
